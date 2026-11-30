@@ -1,7 +1,7 @@
 # Job Market MCP
 
 ![tests](https://github.com/Reaver1000/job-market-mcp/actions/workflows/ci.yml/badge.svg)
-[![M8ven Live Monitored](https://m8ven.ai/badge/mcp/reaver1000-job-market-mcp-xu8q84?variant=verified)](https://m8ven.ai/mcp/reaver1000/job-market-mcp-xu8q84?s=readme)
+[![M8ven Live Monitored](https://m8ven.ai/badge/mcp/reaver1000/job-market-mcp?variant=verified)](https://m8ven.ai/mcp/reaver1000/job-market-mcp)
 
 A Claude skill and MCP server over my daily snapshot of public job postings.
 On 30 November 2026 the snapshot held **19,806 live postings from 1,446 companies**.
@@ -39,7 +39,7 @@ All eight tools are read-only. They declare `readOnlyHint`, `destructiveHint`,
 `idempotentHint` and `openWorldHint` annotations, so a host can decide whether
 to call them before it sees a result. Nothing writes to disk. The only network
 call is the initial dataset download when no local data folder is configured.
-The repo is listed on the [M8ven Trust Index](https://m8ven.ai/mcp/reaver1000/job-market-mcp-xu8q84)
+The repo is listed on the [M8ven Trust Index](https://m8ven.ai/mcp/reaver1000/job-market-mcp)
 with Live Monitored status, so it is re-scanned on every push.
 
 ## Quick start
