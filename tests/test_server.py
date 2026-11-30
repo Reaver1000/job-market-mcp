@@ -1,5 +1,7 @@
 import asyncio
 
+import pytest
+
 from job_market_mcp import server
 
 LATEST = [
@@ -78,3 +80,30 @@ def test_every_tool_returns_data(monkeypatch):
     assert server.top_hiring_companies()["count"] == 2
     assert server.junior_market()["total_ads"] == 0
     assert server.pay_transparency()["total_ads"] == 0
+
+
+TOOL_ARGS = {
+    "dataset_info": {},
+    "market_summary": {},
+    "search_jobs": {"query": "consultant"},
+    "ghost_jobs": {"as_of": "2026-11-26"},
+    "company_profile": {"company": "acme"},
+    "top_hiring_companies": {},
+    "junior_market": {},
+    "pay_transparency": {},
+}
+
+
+@pytest.mark.parametrize("name", sorted(TOOL_ARGS))
+def test_every_tool_is_callable_through_the_server(name, monkeypatch):
+    monkeypatch.setattr(server.data, "load_latest", lambda: LATEST)
+    monkeypatch.setattr(server.data, "load_history", lambda: HISTORY)
+    monkeypatch.setattr(
+        server.data,
+        "latest_dated_file",
+        lambda prefix: (f"{prefix}_2026-11-30.csv", []),
+    )
+
+    result = asyncio.run(server.mcp.call_tool(name, TOOL_ARGS[name]))
+    assert result.content
+    assert getattr(result, "isError", False) is False
