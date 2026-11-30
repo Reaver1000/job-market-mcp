@@ -3,7 +3,7 @@
 ![tests](https://github.com/Reaver1000/job-market-mcp/actions/workflows/ci.yml/badge.svg)
 
 A Claude skill and MCP server over my daily snapshot of public job postings.
-On 29 November 2026 the snapshot held **20,079 live postings from 59 sources**.
+On 30 November 2026 the snapshot held **19,806 live postings from 1,446 companies**.
 The same data powers my [dashboard](https://reaver1000-job-market-dashboard.static.hf.space),
 the [Hugging Face dataset](https://huggingface.co/datasets/Reaver1000/job-market-daily)
 and the [Remote, Not America](https://remotenotamerica.substack.com) newsletter.
@@ -33,6 +33,11 @@ and the caveats, so it can answer with counts instead of vibes.
 | `top_hiring_companies` | Companies ranked by live postings |
 | `junior_market` | Experience bars, buckets and named skills from the junior ATS scan |
 | `pay_transparency` | Salary disclosure split, plus the junior and senior gap |
+
+All eight tools are read-only. They declare `readOnlyHint`, `destructiveHint`,
+`idempotentHint` and `openWorldHint` annotations, so a host can decide whether
+to call them before it sees a result. Nothing writes to disk. The only network
+call is the initial dataset download when no local data folder is configured.
 
 ## Quick start
 
@@ -90,14 +95,14 @@ Prompt:
 
 ```json
 {
-  "as_of": "2026-11-29",
-  "total_postings": 20079,
-  "remote_postings": 3096,
-  "remote_share_pct": 15.4,
-  "sources": 59,
+  "as_of": "2026-11-30",
+  "total_postings": 19806,
+  "remote_postings": 2841,
+  "remote_share_pct": 14.3,
+  "sources": 10,
   "dated_coverage_pct": 100.0,
-  "stale_60_plus": 4580,
-  "stale_60_plus_share_pct": 22.8
+  "stale_60_plus": 4650,
+  "stale_60_plus_share_pct": 23.5
 }
 ```
 
@@ -105,8 +110,8 @@ Prompt:
 
 > Which skills show up most often in junior-titled ads?
 
-`junior_market` returned Python in 28 of 133 ads, Excel in 27, Linux in 23, and
-115 of the 133 ads stated no experience bar at all.
+`junior_market` returned Python in 27 of 145 ads, Excel in 27, Linux in 23, and
+130 of the 145 ads stated no experience bar at all.
 
 ## Data
 

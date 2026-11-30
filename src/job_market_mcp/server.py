@@ -5,8 +5,16 @@ import json
 import sys
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 from . import analytics, data
+
+READ_ONLY = ToolAnnotations(
+    readOnlyHint=True,
+    destructiveHint=False,
+    idempotentHint=True,
+    openWorldHint=False,
+)
 
 mcp = MCPServer(
     "job-market",
@@ -21,7 +29,7 @@ mcp = MCPServer(
 )
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def dataset_info() -> dict:
     """Return the dataset sources, column meanings and known limitations."""
     return {
@@ -54,7 +62,7 @@ def dataset_info() -> dict:
     }
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def market_summary(as_of: str | None = None) -> dict:
     """Summarise live postings, remote share, sources, stale ads and top companies.
 
@@ -67,7 +75,7 @@ def market_summary(as_of: str | None = None) -> dict:
     return analytics.summary(data.load_latest(), source="latest.csv")
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def search_jobs(
     query: str,
     remote_only: bool = True,
@@ -91,7 +99,7 @@ def search_jobs(
     return {"query": query, "count": len(jobs), "jobs": jobs}
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def ghost_jobs(
     min_age_days: int = 60,
     as_of: str | None = None,
@@ -113,7 +121,7 @@ def ghost_jobs(
     return {"min_age_days": min_age_days, "count": len(jobs), "jobs": jobs}
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def company_profile(company: str) -> dict:
     """Profile a company across every posting ever observed in history.csv.
 
@@ -123,7 +131,7 @@ def company_profile(company: str) -> dict:
     return analytics.company_profile(data.load_history(), company)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def top_hiring_companies(limit: int = 15, remote_only: bool = True) -> dict:
     """Rank companies by the number of live postings in latest.csv."""
     companies = analytics.top_companies(
@@ -134,7 +142,7 @@ def top_hiring_companies(limit: int = 15, remote_only: bool = True) -> dict:
     return {"remote_only": remote_only, "count": len(companies), "companies": companies}
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def junior_market() -> dict:
     """Summarise the junior-titled ATS scan: experience bars, buckets and skills.
 
@@ -145,7 +153,7 @@ def junior_market() -> dict:
     return analytics.junior_summary(rows)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def pay_transparency() -> dict:
     """Summarise salary disclosure in the newest pay_transparency scan.
 
