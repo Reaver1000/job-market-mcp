@@ -4,7 +4,7 @@
 [![M8ven Live Monitored](https://m8ven.ai/badge/mcp/reaver1000/job-market-mcp?variant=verified)](https://m8ven.ai/mcp/reaver1000/job-market-mcp)
 
 A Claude skill and MCP server over my daily snapshot of public job postings.
-On 30 November 2026 the snapshot held **19,806 live postings from 1,446 companies**.
+On 12 December 2026 the snapshot held **64,785 live postings from 1,997 companies**.
 The same data powers my [dashboard](https://reaver1000-job-market-dashboard.static.hf.space),
 the [Hugging Face dataset](https://huggingface.co/datasets/Reaver1000/job-market-daily)
 and the [Remote, Not America](https://remotenotamerica.substack.com) newsletter.
